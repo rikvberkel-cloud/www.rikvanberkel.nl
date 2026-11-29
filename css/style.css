@@ -1180,9 +1180,8 @@ main {
   margin-top: 8px;
 }
 
-/* Een blok op Publicaties of Mijn werk met een eigen pagina: de titel is de
-   link, zonder aparte "lees verder". */
-.publicatie h2 a,
+/* Een case op Mijn werk met een eigen pagina: de titel is de link. Op
+   Publicaties staat de link altijd onderaan, ook bij een blog. */
 .case h2 a {
   color: inherit;
 }
