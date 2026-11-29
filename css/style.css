@@ -232,10 +232,12 @@ a:hover {
   top: 16px;
 }
 
-/* Label. Klein, vet en kapitaal in de tekstletter, als zwart blokje met
-   witte letters. Die blokjes geven de lichte pagina houvast. Op zwart is het
-   blokje wit met zwarte letters (18,71 : 1), een voorstel uit 10.1.4. In de
-   contactlijst staat het label zonder blokje, anders wordt de lijst druk. */
+/* Label. Klein, vet en kapitaal in de tekstletter, als lichtgrijs blokje met
+   zwarte letters (16,5 : 1). Zwart was te hard, keuze van Rik. Het label
+   zegt wat voor stuk het is: Blog, Case, Nieuws, Podcast, Interview. Waar je
+   het leest, zegt de link. Op zwart is het blokje wit met zwarte letters
+   (18,71 : 1). In de contactlijst staat het label zonder blokje, anders wordt
+   de lijst druk. */
 .label {
   display: inline-block;
   font-family: var(--font-label);
@@ -246,8 +248,13 @@ a:hover {
   text-transform: uppercase;
   margin: 0;
   padding: 4px 8px;
-  background: var(--zwart);
-  color: var(--wit);
+  background: var(--lichtgrijs);
+  color: var(--zwart);
+}
+
+.sectie-zwart .label {
+  background: var(--wit);
+  color: var(--zwart);
 }
 
 .contact-lijst .label {
@@ -1141,6 +1148,43 @@ main {
 
 .pagina-intro + .sectie:has(> .binnen.tekst) {
   padding-top: clamp(8px, 2vw, 24px);
+}
+
+/* Langere pagina met label: Blog, Case of Nieuws. Bovenaan het label, de
+   titel als h1, de datum en bij een case de ondertitel. Daarna de foto en de
+   tekstkolom van .binnen.tekst, dan het slotblok. Bestandsnaam: de titel in
+   gewone woorden, zoals waarom-ik-ga-ondernemen.html. */
+.lang-kop > .label {
+  margin-bottom: 16px;
+}
+
+.lang-kop h1 {
+  max-width: 24ch;
+  margin-bottom: 12px;
+}
+
+.lang-datum {
+  margin: 0;
+  font-size: var(--size-body-sm);
+}
+
+.lang-kop .case-ondertitel {
+  margin: 8px 0 0;
+}
+
+.binnen.tekst > .foto:first-child {
+  margin: 0 0 28px;
+}
+
+.tekst ol > li + li {
+  margin-top: 8px;
+}
+
+/* Een blok op Publicaties of Mijn werk met een eigen pagina: de titel is de
+   link, zonder aparte "lees verder". */
+.publicatie h2 a,
+.case h2 a {
+  color: inherit;
 }
 
 /* Inhoudsopgave onder elkaar. Op AV een genummerde lijst, zodat de nummers
