@@ -2095,27 +2095,6 @@ dd a:not([class]) {
   width: clamp(72px, 9vw, 112px);
 }
 
-/* Regel over ruimte, op Home onder de bakjes en op Werk bovenaan. */
-.ruimte-regel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-  margin: var(--gap-section) 0 0;
-  padding-top: 16px;
-  border-top: var(--rule-heavy);
-  font-size: var(--size-lead);
-}
-
-.ruimte-regel-boven {
-  margin-top: 0;
-}
-
-.ruimte-regel a {
-  display: inline-block;
-  padding: 3px 0;
-}
-
 /* Wat ik doe: per dienst links het nummer met een klein beeld en de naam,
    rechts de kernpunten en de ervaring. */
 .dienst-breed-lijst {
@@ -2329,7 +2308,7 @@ body:has(.geheim[open]) .pagina-intro {
   }
 }
 
-/* Werk: de cases staan direct onder de regel over ruimte. */
+/* Werk: de cases staan direct onder de intro. */
 .werk-cases {
   margin-top: clamp(28px, 4vw, 48px);
   scroll-margin-top: 16px;
@@ -2427,5 +2406,28 @@ body:has(.geheim[open]) .foto img {
 
   .binnen.tekst > * {
     max-width: none;
+  }
+}
+
+/* Publicaties: de foto onder de intro is een lage strook, zodat het
+   eerste blok op een laptop in het eerste scherm staat. */
+@media (min-width: 700px) {
+  .foto-strook img {
+    height: clamp(180px, 20vw, 240px);
+    object-fit: cover;
+  }
+}
+
+/* Over mij: de foto van de Maassilo staat vanaf 900 px rechts naast de
+   tijdlijn en schuift mee tot de tijdlijn ophoudt. Daaronder staat hij
+   onder de tijdlijn. */
+.tijdlijn-foto {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .tijdlijn-foto {
+    position: sticky;
+    top: 24px;
   }
 }
