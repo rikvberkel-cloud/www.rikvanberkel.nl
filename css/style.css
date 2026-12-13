@@ -74,7 +74,10 @@
 
   --size-lead: clamp(17px, 1.4vw, 19px);
   --size-body: 16px;
-  --size-body-sm: 14px;
+  /* Kleine tekst, zoals onderschriften, de voet en de regel onder een titel.
+     Op 16 px, net als de lopende tekst, zodat hij ook voor oudere lezers
+     goed leesbaar is. */
+  --size-body-sm: 16px;
   --size-label: 12px;
   --size-label-sm: 11px;
 
@@ -139,10 +142,12 @@ h3 {
   line-height: var(--leading-display);
   margin: 0;
   text-wrap: balance;
-  /* Nederlandse samenstellingen als programmamanagement passen op een telefoon
-     niet op één regel. Zonder dit loopt de kop het scherm uit. */
+  /* Een kop breekt alleen tussen woorden of op een zacht afbreekstreepje
+     (&shy;), zoals in programma&shy;management. Automatisch afbreken zette
+     midden in een woord een streepje, en dat leest lastig. overflow-wrap
+     blijft als vangnet, zodat een lang woord het scherm niet uitloopt. */
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: manual;
 }
 
 h1 {
@@ -396,7 +401,8 @@ body:has(.geheim[open]) .accent {
 
 .sectie-kop h2 {
   flex: 1 1 260px;
-  max-width: min(18ch, 100%);
+  /* Ruim genoeg voor "Wanneer je mij inschakelt" op één regel op een laptop. */
+  max-width: min(28ch, 100%);
   min-width: 0;
 }
 
@@ -1159,7 +1165,7 @@ main {
 }
 
 .lang-kop h1 {
-  max-width: 24ch;
+  max-width: 30ch;
   margin-bottom: 12px;
 }
 
@@ -1919,7 +1925,7 @@ dd a:not([class]) {
 
 .kaart-bron {
   margin: 8px 0 0;
-  font-size: var(--size-label);
+  font-size: 14px;
 }
 
 /* Nieuwe opbouw, 17 november 2026: hero in twee helften, bewijsstrook, Wat
@@ -2351,7 +2357,7 @@ body:has(.geheim[open]) .foto img {
 }
 
 .foto-klein figcaption {
-  font-size: var(--size-label);
+  font-size: 14px;
 }
 
 /* 404: links de tekst, rechts de foto, vanaf 900 px naast elkaar. */
